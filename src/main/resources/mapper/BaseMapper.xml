@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 需要映射的接口的全类名 -->
+<mapper namespace="com.qinge.dbframe.mapper.BaseMapper">
+
+    <sql id="whereWithoutBatch">
+        <where>
+            <if test="kvtDataList != null">
+                <trim prefixOverrides="and|or">
+                    <foreach collection="kvtDataList" item="kvtData" index="key">
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'normal'">
+                            and ${kvtData.key} = #{kvtData.value}
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'normal'">
+                            or ${kvtData.key} = #{kvtData.value}
+                        </if>
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'like'">
+                            and ${kvtData.key} like concat('%', #{kvtData.value}, '%')
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'like'">
+                            or ${kvtData.key} like concat('%', #{kvtData.value}, '%')
+                        </if>
+                    </foreach>
+                </trim>
+            </if>
+        </where>
+    </sql>
+
+    <sql id="whereWithBatch">
+        <where>
+            <if test="kvtDataList != null">
+                <trim prefixOverrides="and|or">
+                    <foreach collection="kvtDataList" item="kvtData" index="key">
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'normal'">
+                            and ${kvtData.key} = #{kvtData.value}
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'normal'">
+                            or ${kvtData.key} = #{kvtData.value}
+                        </if>
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'like'">
+                            and ${kvtData.key} like concat('%', #{kvtData.value}, '%')
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'like'">
+                            or ${kvtData.key} like concat('%', #{kvtData.value}, '%')
+                        </if>
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'batch'">
+                            and ${kvtData.key} in
+                            <foreach collection="kvtData.value" item="item" open="(" close=")" separator=",">
+                                #{item}
+                            </foreach>
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'batch'">
+                            or ${kvtData.key} in
+                            <foreach collection="kvtData.value" item="item" open="(" close=")" separator=",">
+                                #{item}
+                            </foreach>
+                        </if>
+                    </foreach>
+                </trim>
+            </if>
+        </where>
+    </sql>
+
+	<!-- 	查询所有数据	 -->
+	<select id="select" resultType="java.util.HashMap">
+        select
+        <trim suffixOverrides=",">
+            <foreach collection="columnMap" item="value" index="key">
+                ${value},
+            </foreach>
+        </trim>
+        from ${tableName}
+
+        <if test="kvtDataList != null">
+            <include refid="whereWithBatch" />
+        </if>
+
+        <if test="sort != null">
+            order by ${sort.column} ${sort.order}
+        </if>
+        <if test="page != null">
+            limit #{page.pageSize} offset #{page.pageNum}
+        </if>
+	</select>
+
+    <!-- 	根据条件查询数据的第一条记录	 -->
+    <select id="selectOne" resultType="java.util.HashMap">
+        select
+        <trim suffixOverrides=",">
+            <foreach collection="columnMap" item="value" index="key">
+                ${value},
+            </foreach>
+        </trim>
+        from ${tableName}
+        <if test="kvtDataList != null">
+            <include refid="whereWithoutBatch" />
+        </if>
+
+        <if test="sort != null">
+            order by ${sort.column} ${sort.order}
+        </if>
+        limit 1 offset 0
+    </select>
+
+    <!-- 	插入数据	 -->
+    <insert id="insert" parameterType="java.util.HashMap">
+        insert into ${tableName}
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <foreach collection="kvMap" item="value" index="key">
+                ${key},
+            </foreach>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <foreach collection="kvMap" item="value" index="key">
+                #{value},
+            </foreach>
+        </trim>
+    </insert>
+
+    <!-- 更新数据 -->
+    <update id="update">
+        update ${query.tableName}
+        <set>
+            <foreach collection="entity.kvMap" item="value" index="key">
+                ${key} = #{value},
+            </foreach>
+        </set>
+        <where>
+            <if test="query.kvtDataList != null">
+                <trim prefixOverrides="and|or">
+                    <foreach collection="query.kvtDataList" item="kvtData" index="key">
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'normal'">
+                            and ${kvtData.key} = #{kvtData.value}
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'normal'">
+                            or ${kvtData.key} = #{kvtData.value}
+                        </if>
+                        <if test="kvtData.condition == 'and' and kvtData.type == 'like'">
+                            and ${kvtData.key} like concat('%', #{kvtData.value}, '%')
+                        </if>
+                        <if test="kvtData.condition == 'or' and kvtData.type == 'like'">
+                            or ${kvtData.key} like concat('%', #{kvtData.value}, '%')
+                        </if>
+                    </foreach>
+                </trim>
+            </if>
+        </where>
+    </update>
+
+    <!-- 删除数据 -->
+    <delete id="delete">
+        delete from ${tableName}
+        <if test="kvtDataList != null">
+            <include refid="whereWithBatch" />
+        </if>
+    </delete>
+</mapper>
