@@ -17,7 +17,7 @@ import java.util.List;
 */
 
 @Mapper
-public interface BaseMapper<T> {
+public interface QGMapper<T> {
 
 	/**
 	 * 查找所有数据
