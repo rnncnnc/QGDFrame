@@ -1,4 +1,4 @@
-package com.qinge.dbframe.query;
+package com.qinge.dbframe.enums;
 
 
 /**
@@ -9,8 +9,8 @@ package com.qinge.dbframe.query;
 
 public enum Condition {
 
-    AND("and"),
-    OR("or");
+    AND("AND"),
+    OR("OR");
 
     private final String value;
 

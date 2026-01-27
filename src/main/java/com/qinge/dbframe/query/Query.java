@@ -1,12 +1,16 @@
 package com.qinge.dbframe.query;
 
+import com.qinge.dbframe.entity.KVTData;
+import com.qinge.dbframe.enums.Condition;
+import com.qinge.dbframe.enums.Order;
+import com.qinge.dbframe.enums.Type;
+import com.qinge.dbframe.function.SerializableFunction;
 import jakarta.persistence.Column;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 public class Query<T>   {
@@ -14,11 +18,6 @@ public class Query<T>   {
     private Class<T> entityClass;
     private List<KVTData> kvtDataList = new ArrayList<>();
 
-
-    private String tableName;
-    private String idColumn;
-    private HashMap<String, String> columnMap;
-    private HashMap<String, String> indexMap;
 
     /**
 	 * 分页参数
@@ -157,23 +156,20 @@ public class Query<T>   {
         }
     }
 
-	public void setPage(Page page) {
-		this.page = page;
-	}
-
-	public Page getPage() {
-		return this.page;
-	}
-
-	public void setSort(Sort sort) {
-		this.sort = sort;
-	}
-
-	public Sort getSort() {
-		return this.sort;
-	}
 
     public Class<T> getEntityClass() {
         return entityClass;
+    }
+
+    public Sort getSort() {
+        return sort;
+    }
+
+    public Page getPage() {
+        return page;
+    }
+
+    public List<KVTData> getKvtDataList() {
+        return kvtDataList;
     }
 }

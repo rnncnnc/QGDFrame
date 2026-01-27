@@ -1,4 +1,4 @@
-package com.qinge.dbframe.query;
+package com.qinge.dbframe.function;
 
 
 import java.io.Serializable;

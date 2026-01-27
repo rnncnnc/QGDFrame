@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * @Data: 2026/1/25 20:42
  * @Author: rnncnnc
- * @Description:
+ * @Description: 全局映射存储类
  */
 
 public class MapperGlobalStorage {

@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: player backend
+  datasource:
+    url: jdbc:postgresql://192.168.0.24:5432/test
+    username: root
+    password: 315766
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 10
+      auto-commit: true
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  jpa:
+    hibernate:
+      ddl-auto: none # 根据实体类自动更新数据库表结构 启动时根据实体类更新数据库表结构，关闭时不更新数据库表结构
+    show-sql: false # 显示 SQL 语句
+    properties:
+      hibernate:
+        format_sql: true # 格式化 SQL 语句
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 120MB
+      file-size-threshold: 2KB
+      location: ./temp
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.qinge.playerbackend.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  servlet:
+    context-path: /api
+

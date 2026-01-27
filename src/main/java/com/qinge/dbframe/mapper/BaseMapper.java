@@ -1,7 +1,11 @@
 package com.qinge.dbframe.mapper;
 
+import com.qinge.dbframe.provider.DeleteSqlProvider;
+import com.qinge.dbframe.provider.InsertSqlProvider;
+import com.qinge.dbframe.provider.SelectSqlProvider;
+import com.qinge.dbframe.provider.UpdateSqlProvider;
 import com.qinge.dbframe.query.Query;
-import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -17,7 +21,13 @@ public interface BaseMapper<T> {
 
 	/**
 	 * 查找所有数据
+     * @param query
+     * @return
 	 */
+    @SelectProvider(
+                type = SelectSqlProvider.class,
+                method = "select"
+    )
     List<T> select(Query<T> query);
 
 	/**
@@ -25,24 +35,50 @@ public interface BaseMapper<T> {
 	 * @param query
 	 * @return
 	 */
+    @SelectProvider(
+                type = SelectSqlProvider.class,
+                method = "selectOne"
+    )
 	T selectOne(Query<T> query);
 
     /**
      * 插入数据
      * @param entity
      */
+    @InsertProvider(
+            type = InsertSqlProvider.class,
+            method = "insert"
+    )
     void insert(T entity);
+
+    /**
+     * 批量插入数据
+     * @param entityList
+     */
+    @InsertProvider(
+            type = InsertSqlProvider.class,
+            method = "insertBatch"
+    )
+    void insertBatch(List<T> entityList);
 
     /**
      * 更新数据
      * @param query
      * @param entity
      */
+    @UpdateProvider(
+            type = UpdateSqlProvider.class,
+            method = "update"
+    )
     void update(Query<T> query, T entity);
 
     /**
      * 删除数据
      * @param query
      */
+    @DeleteProvider(
+            type = DeleteSqlProvider.class,
+            method = "delete"
+    )
     void delete(Query<T> query);
 }
