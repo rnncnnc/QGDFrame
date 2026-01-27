@@ -1,8 +1,8 @@
-package com.qinge.dbframe.provider;
+package com.qinge.dataframe.provider;
 
 
-import com.qinge.dbframe.component.MapperGlobalStorage;
-import com.qinge.dbframe.entity.EntityInfo;
+import com.qinge.dataframe.component.MapperGlobalStorage;
+import com.qinge.dataframe.entity.EntityInfo;
 
 import java.util.HashMap;
 import java.util.List;

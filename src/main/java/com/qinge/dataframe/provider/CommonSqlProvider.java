@@ -1,11 +1,11 @@
-package com.qinge.dbframe.provider;
+package com.qinge.dataframe.provider;
 
 
-import com.qinge.dbframe.entity.KVTData;
-import com.qinge.dbframe.enums.Condition;
-import com.qinge.dbframe.enums.Type;
-import com.qinge.dbframe.query.Page;
-import com.qinge.dbframe.query.Sort;
+import com.qinge.dataframe.entity.KVTData;
+import com.qinge.dataframe.enums.Condition;
+import com.qinge.dataframe.enums.Type;
+import com.qinge.dataframe.query.Page;
+import com.qinge.dataframe.query.Sort;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;

@@ -1,9 +1,9 @@
-package com.qinge.dbframe.provider;
+package com.qinge.dataframe.provider;
 
 
-import com.qinge.dbframe.component.MapperGlobalStorage;
-import com.qinge.dbframe.entity.EntityInfo;
-import com.qinge.dbframe.query.Query;
+import com.qinge.dataframe.component.MapperGlobalStorage;
+import com.qinge.dataframe.entity.EntityInfo;
+import com.qinge.dataframe.query.Query;
 
 /**
  * @Data: 2026/1/27 20:18

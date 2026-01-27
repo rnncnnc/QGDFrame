@@ -9,9 +9,9 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.qinge</groupId>
-    <artifactId>dbframe</artifactId>
+    <artifactId>data-frame</artifactId>
     <version>1.0.0</version>
-    <name>DBFrame</name>
+    <name>QGDFrame</name>
     <description>针对sql类型的数据库操作框架</description>
     <packaging>jar</packaging>
     <properties>

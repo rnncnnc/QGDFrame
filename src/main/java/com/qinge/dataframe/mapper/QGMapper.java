@@ -1,10 +1,10 @@
-package com.qinge.dbframe.mapper;
+package com.qinge.dataframe.mapper;
 
-import com.qinge.dbframe.provider.DeleteSqlProvider;
-import com.qinge.dbframe.provider.InsertSqlProvider;
-import com.qinge.dbframe.provider.SelectSqlProvider;
-import com.qinge.dbframe.provider.UpdateSqlProvider;
-import com.qinge.dbframe.query.Query;
+import com.qinge.dataframe.provider.DeleteSqlProvider;
+import com.qinge.dataframe.provider.InsertSqlProvider;
+import com.qinge.dataframe.provider.SelectSqlProvider;
+import com.qinge.dataframe.provider.UpdateSqlProvider;
+import com.qinge.dataframe.query.Query;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

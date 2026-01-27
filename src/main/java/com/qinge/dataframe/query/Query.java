@@ -1,10 +1,10 @@
-package com.qinge.dbframe.query;
+package com.qinge.dataframe.query;
 
-import com.qinge.dbframe.entity.KVTData;
-import com.qinge.dbframe.enums.Condition;
-import com.qinge.dbframe.enums.Order;
-import com.qinge.dbframe.enums.Type;
-import com.qinge.dbframe.function.SerializableFunction;
+import com.qinge.dataframe.entity.KVTData;
+import com.qinge.dataframe.enums.Condition;
+import com.qinge.dataframe.enums.Order;
+import com.qinge.dataframe.enums.Type;
+import com.qinge.dataframe.function.SerializableFunction;
 import jakarta.persistence.Column;
 
 import java.lang.invoke.SerializedLambda;

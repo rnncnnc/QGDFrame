@@ -1,4 +1,4 @@
-package com.qinge.dbframe.entity;
+package com.qinge.dataframe.entity;
 
 
 /**

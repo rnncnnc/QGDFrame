@@ -1,7 +1,7 @@
-package com.qinge.dbframe.component;
+package com.qinge.dataframe.component;
 
 
-import com.qinge.dbframe.entity.EntityInfo;
+import com.qinge.dataframe.entity.EntityInfo;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Id;

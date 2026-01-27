@@ -1,7 +1,7 @@
-package com.qinge.dbframe.config;
+package com.qinge.dataframe.config;
 
 
-import com.qinge.dbframe.component.EntityScanner;
+import com.qinge.dataframe.component.EntityScanner;
 import jakarta.persistence.EntityManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

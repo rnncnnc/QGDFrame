@@ -1,23 +1,18 @@
-package com.qinge.dbframe.enums;
+package com.qinge.dataframe.enums;
 
 
 /**
- * @Data: 2026/1/25 23:38
+ * @Data: 2026/1/25 16:41
  * @Author: rnncnnc
  * @Description:
  */
 
-public enum Type {
-
-    NORMAL("normal"),
-    LIKE("like"),
-    BATCH("batch");
-
-
-
+public enum Order {
+    ASC("asc"),
+    DESC("desc");
     private final String value;
 
-    Type(String value) {
+    Order(String value) {
         this.value = value;
     }
 
