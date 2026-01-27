@@ -4,7 +4,6 @@ package com.qinge.dataframe.component;
 import com.qinge.dataframe.entity.EntityInfo;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.metamodel.EntityType;
 import org.springframework.boot.CommandLineRunner;
@@ -54,11 +53,6 @@ public class EntityScanner implements CommandLineRunner {
                 if (field.isAnnotationPresent(Column.class)) {
                     Column column = field.getAnnotation(Column.class);
                     columnMap.put(field.getName(), column.name());
-
-                    // 检查字段是否有 @Id 注解
-                    if (field.isAnnotationPresent(Id.class)) {
-                        entityInfo.setIdColumn(column.name());
-                    }
                 }
             }
 
