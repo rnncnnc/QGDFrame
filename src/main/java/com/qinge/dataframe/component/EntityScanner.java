@@ -1,17 +1,18 @@
 package com.qinge.dataframe.component;
 
 
+import com.qinge.dataframe.annotation.Column;
+import com.qinge.dataframe.annotation.Entity;
+import com.qinge.dataframe.annotation.Table;
 import com.qinge.dataframe.entity.EntityInfo;
-import jakarta.persistence.Column;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.Table;
-import jakarta.persistence.metamodel.EntityType;
-import org.springframework.boot.CommandLineRunner;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider;
+import org.springframework.core.type.filter.AnnotationTypeFilter;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;
 import java.util.HashMap;
-import java.util.Set;
 
 /**
  * @Data: 2026/1/27 18:26
@@ -20,46 +21,65 @@ import java.util.Set;
  */
 
 @Component
-public class EntityScanner implements CommandLineRunner {
+public class EntityScanner {
 
-    // 注入JPA的EntityManager
-    private final EntityManager entityManager;
-
-    // 构造器注入（Spring 4.3+支持）
-    public EntityScanner(EntityManager entityManager) {
-        this.entityManager = entityManager;
+    @PostConstruct
+    public void init() {
+        // 扫描所有类路径下带有@Entity注解的类
+        scanAllClassesWithAnnotation();
     }
 
-    @Override
-    public void run(String... args) {
-        // 获取JPA管理的所有实体类元数据
-        Set<EntityType<?>> entityTypes = entityManager.getMetamodel().getEntities();
+    /**
+     * 扫描类路径下所有带有指定注解的类（包括非Spring管理的类）
+     */
+    public void scanAllClassesWithAnnotation() {
+        // 使用ClassPathScanningCandidateComponentProvider扫描所有类
+        ClassPathScanningCandidateComponentProvider scanner =
+                new ClassPathScanningCandidateComponentProvider(false); // false表示不注册默认过滤器
 
-        for (EntityType<?> entityType : entityTypes) {
-            Class<?> javaType = entityType.getJavaType();
+        // 添加自定义注解过滤器
+        scanner.addIncludeFilter(new AnnotationTypeFilter(Entity.class));
 
-            EntityInfo entityInfo = new EntityInfo();
-            // 检查类是否有 @Table 注解,如果有,则将表名存储到全局映射中
-            if (javaType.isAnnotationPresent(Table.class)) {
-                Table table = javaType.getAnnotation(Table.class);
-                entityInfo.setTableName(table.name());
+        // 扫描所有包
+        for (BeanDefinition beanDefinition : scanner.findCandidateComponents("")) {
+            try {
+                Class<?> clazz = Class.forName(beanDefinition.getBeanClassName());
+
+                // 将实体类信息存储到全局映射中
+                saveEntityInfo(clazz);
+            } catch (ClassNotFoundException e) {
+                // 处理异常
+                e.printStackTrace();
             }
-
-            HashMap<String, String> columnMap = new HashMap<>();
-            // 遍历类的所有字段
-            Field[] declaredFields = javaType.getDeclaredFields();
-            for (Field field : declaredFields) {
-                // 检查字段是否有 @Column 注解
-                if (field.isAnnotationPresent(Column.class)) {
-                    Column column = field.getAnnotation(Column.class);
-                    columnMap.put(field.getName(), column.name());
-                }
-            }
-
-            entityInfo.setColumnMap(columnMap);
-
-            // 将实体类信息存储到全局映射中
-            MapperGlobalStorage.set(javaType.getName(), entityInfo);
         }
+    }
+
+    /**
+     * 保存实体类信息到全局映射中
+     * @param clazz 实体类
+     */
+    private void saveEntityInfo(Class<?> clazz) {
+        EntityInfo entityInfo = new EntityInfo();
+        // 检查类是否有 @Table 注解,如果有,则将表名存储到全局映射中
+        if (clazz.isAnnotationPresent(Table.class)) {
+            Table table = clazz.getAnnotation(Table.class);
+            entityInfo.setTableName(table.value());
+        }
+
+        HashMap<String, String> columnMap = new HashMap<>();
+        // 遍历类的所有字段
+        Field[] declaredFields = clazz.getDeclaredFields();
+        for (Field field : declaredFields) {
+            // 检查字段是否有 @Column 注解
+            if (field.isAnnotationPresent(Column.class)) {
+                Column column = field.getAnnotation(Column.class);
+                columnMap.put(field.getName(), column.value());
+            }
+        }
+
+        entityInfo.setColumnMap(columnMap);
+
+        // 将实体类信息存储到全局映射中
+        MapperGlobalStorage.set(clazz.getName(), entityInfo);
     }
 }

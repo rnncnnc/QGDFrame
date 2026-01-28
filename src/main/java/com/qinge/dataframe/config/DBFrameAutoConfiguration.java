@@ -2,7 +2,6 @@ package com.qinge.dataframe.config;
 
 
 import com.qinge.dataframe.component.EntityScanner;
-import jakarta.persistence.EntityManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -16,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
 public class DBFrameAutoConfiguration {
 
     @Bean
-    EntityScanner entityScanner(EntityManager entityManager) {
-        return new EntityScanner(entityManager);
+    EntityScanner entityScanner() {
+        return new EntityScanner();
     }
 }

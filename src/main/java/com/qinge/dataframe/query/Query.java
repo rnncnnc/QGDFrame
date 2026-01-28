@@ -1,11 +1,11 @@
 package com.qinge.dataframe.query;
 
+import com.qinge.dataframe.annotation.Column;
 import com.qinge.dataframe.entity.KVTData;
 import com.qinge.dataframe.enums.Condition;
 import com.qinge.dataframe.enums.Order;
 import com.qinge.dataframe.enums.Type;
 import com.qinge.dataframe.function.SerializableFunction;
-import jakarta.persistence.Column;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Field;
@@ -148,7 +148,7 @@ public class Query<T>   {
 
             if (propertyField.isAnnotationPresent(Column.class)) {
                 Column column = propertyField.getAnnotation(Column.class);
-                return column.name();
+                return column.value();
             }
             return "";
         } catch (Exception e) {
